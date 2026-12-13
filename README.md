@@ -38,9 +38,12 @@ teleport again
 ## Commands & their permissions
 
 - `/back` - teleport player to position before previous teleport  
-  Permission: `blossom.back` (default: true)
+  Permission: `blossom-back:back` (default: ALL)
 - `/lastdeath` - teleport player to position where they died  
-  Permission: `blossom.last-death` (default: true)
+  Permission: `blossom-back:last-death` (default: ALL)
+
+For migration from 26.3 or earlier to 26.4 or later, see [the migration guide](https://github.com/BlossomMods/BlossomLib/blob/2.7.0%2B26.4/README.md).
+For use before 26.4, use the migration guide backwards.
 
 ## Translation keys
 

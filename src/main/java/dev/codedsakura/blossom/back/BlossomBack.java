@@ -9,13 +9,14 @@ import dev.codedsakura.blossom.back.data.ServerWorldSerializer;
 import dev.codedsakura.blossom.lib.BlossomLib;
 import dev.codedsakura.blossom.lib.config.BlossomConfig;
 import dev.codedsakura.blossom.lib.config.ConfigManager;
-import dev.codedsakura.blossom.lib.permissions.Permissions;
 import dev.codedsakura.blossom.lib.teleport.TeleportUtils;
 import dev.codedsakura.blossom.lib.text.TextUtils;
 import dev.codedsakura.blossom.lib.utils.CustomLogger;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.apache.logging.log4j.core.Logger;
 
@@ -55,13 +56,15 @@ public class BlossomBack implements ModInitializer {
         TeleportUtils.addLastTeleportAddHook((player, destination, lastTeleportMap) -> BlossomBack.onPlayerTeleportHook());
 
         BlossomLib.addCommand(literal("back")
-                .requires(Permissions.require("blossom.back", true)
-                        .and(p -> CONFIG.back.enabled))
+                .requires(PermissionPredicates.custom(ctx ->
+                        ctx.checkPermission(Identifier.fromNamespaceAndPath("blossom-back", "back"), true)
+                                && CONFIG.back.enabled, false))
                 .executes(this::runBack));
 
         BlossomLib.addCommand(literal("lastdeath")
-                .requires(Permissions.require("blossom.last-death", true)
-                        .and(p -> CONFIG.lastDeath.enabled))
+                .requires(PermissionPredicates.custom(ctx ->
+                        ctx.checkPermission(Identifier.fromNamespaceAndPath("blossom-back", "last-death"), true)
+                                && CONFIG.lastDeath.enabled, false))
                 .executes(this::runLastDeath));
     }
 
